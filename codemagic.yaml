@@ -1,0 +1,19 @@
+workflows:
+  duelo-tatico-android-debug:
+    name: Duelo Tático - APK Android (debug)
+    max_build_duration: 60
+    instance_type: linux_x2
+    scripts:
+      - name: Extrair projeto
+        script: |
+          mkdir -p projeto
+          unzip -q Duelo-Tatico-Codemagic-Pronto-v2.zip -d projeto
+      - name: Preparar e compilar APK
+        script: |
+          cd projeto
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          gradle wrapper --gradle-version 8.9
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+    artifacts:
+      - projeto/app/build/outputs/apk/debug/app-debug.apk
